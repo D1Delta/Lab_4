@@ -35,10 +35,10 @@ std::optional<LineSegment> LineSegment::Intersect(
 
 LineSegment LineSegment::operator!() const {
     if (IsValid()) return *this;
-    // Здесь x > y.
-    if (y_ >= 0.0) return LineSegment(0.0, y_);  // Достаточно обнулить x.
-    if (x_ <= 0.0) return LineSegment(x_, 0.0);  // Достаточно обнулить y.
-    return LineSegment(0.0, 0.0);                // x > 0 и y < 0.
+    
+    if (y_ >= 0.0) return LineSegment(0.0, y_);  
+    if (x_ <= 0.0) return LineSegment(x_, 0.0);  
+    return LineSegment(0.0, 0.0);                
 }
 
 LineSegment::operator int() const {
