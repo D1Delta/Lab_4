@@ -19,8 +19,7 @@
 
 namespace {
 
-// Включает вывод кириллицы (UTF-8) в консоли Windows. На других системах
-// ничего не делает.
+
 void SetUpConsole() {
 #ifdef _WIN32
     SetConsoleCP(CP_UTF8);
@@ -41,7 +40,6 @@ void PrintSegment(const std::string& name, const LineSegment& segment) {
     std::cout << "\n";
 }
 
-// Выводит приглашение и читает строку. При конце ввода завершает программу.
 std::string ReadLine(const std::string& prompt) {
     std::cout << prompt;
     std::string line;
@@ -52,9 +50,7 @@ std::string ReadLine(const std::string& prompt) {
     return line;
 }
 
-// Преобразует всю строку в конечное число типа double. Допускается запятая
-// в качестве десятичного разделителя. Возвращает false, если строка не
-// является числом.
+
 bool ParseDouble(std::string text, double* value) {
     std::replace(text.begin(), text.end(), ',', '.');
     const char* begin = text.c_str();
@@ -70,7 +66,6 @@ bool ParseDouble(std::string text, double* value) {
     return true;
 }
 
-// Читает вещественное число, пока пользователь не введёт корректное.
 double ReadDouble(const std::string& prompt) {
     while (true) {
         double value = 0.0;
@@ -79,7 +74,7 @@ double ReadDouble(const std::string& prompt) {
     }
 }
 
-// Читает целое число из диапазона [min_value; max_value].
+
 int ReadInt(const std::string& prompt, int min_value, int max_value) {
     while (true) {
         const std::string text = ReadLine(prompt);
@@ -98,7 +93,6 @@ int ReadInt(const std::string& prompt, int min_value, int max_value) {
     }
 }
 
-// Читает отрезок с клавиатуры. Если allow_incorrect == false, требует x <= y.
 LineSegment ReadSegment(const std::string& name, bool allow_incorrect) {
     while (true) {
         std::cout << "Введите отрезок " << name << ":\n";
@@ -178,7 +172,7 @@ void RunTask2() {
     std::cout << "  T > S (T включает S): " << YesNo(t > s) << "\n";
 }
 
-}  // namespace
+} 
 
 int main() {
     SetUpConsole();
